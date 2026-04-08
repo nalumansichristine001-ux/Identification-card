@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.zxing.BarcodeFormat
 import com.journeyapps.barcodescanner.BarcodeEncoder
-import ug.ac.ndejje.universityidcard.ui.theme.NdejjeUniversityIdCardTheme
+import ug.ac.ndejje.universityidcard.ui.theme.University_id_cardTheme
 
 
 class MainActivity : ComponentActivity() {
@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            NdejjeUniversityIdCardTheme() {
+            University_id_cardTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = Color.White
@@ -59,17 +59,16 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun StudentID() {
-    val Number = "GROUP 2"
+    val barcodeData = "GROUP 2"
 
     ElevatedCard(
         modifier = Modifier
             .width(350.dp)
             .height(200.dp),
-
         shape = RoundedCornerShape(12.dp),
-        // ADD THIS BLOCK BELOW:
         colors = CardDefaults.elevatedCardColors(
-            containerColor = Color.White),
+            containerColor = Color.White
+        ),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 8.dp)
     ) {
         Box(modifier = Modifier
@@ -82,7 +81,7 @@ fun StudentID() {
                 contentDescription = "watermark",
                 modifier = Modifier
                     .padding(top = 55.dp)
-                    .size(120.dp) // Increased size
+                    .size(120.dp)
                     .align(Alignment.CenterStart)
                     .offset(x = (-40).dp)
                     .alpha(0.09f)
@@ -93,7 +92,7 @@ fun StudentID() {
                 contentDescription = "watermark",
                 modifier = Modifier
                     .padding(top = 55.dp)
-                    .size(120.dp) // Increased size
+                    .size(120.dp)
                     .align(Alignment.CenterEnd)
                     .offset(x = 30.dp)
                     .alpha(0.09f)
@@ -137,14 +136,14 @@ fun StudentID() {
                     Text(
                         text = stringResource(R.string.student_name),
                         style = MaterialTheme.typography.headlineSmall,
-                        fontSize = 16.sp, // Overriding size to fit the card
+                        fontSize = 16.sp,
                         lineHeight = 14.sp
                     )
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically // This aligns them on the same line
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = "programme: ",
@@ -178,13 +177,9 @@ fun StudentID() {
                     }
 
                     HorizontalDivider(
-
                         modifier = Modifier.padding(vertical = 2.dp, horizontal = 40.dp),
-
                         thickness = 1.dp,
-
                         color = MaterialTheme.colorScheme.outlineVariant
-
                     )
 
                     Row(
@@ -221,7 +216,7 @@ fun StudentID() {
                     Spacer(modifier = Modifier.height(4.dp))
 
                     // BARCODE COMPONENT
-                    StudentBarcode(Number)
+                    StudentBarcode(barcodeData)
                 }
 
                 // FOOTER
@@ -271,18 +266,19 @@ fun StudentID() {
 fun StudentBarcode(data: String) {
     var barcodeBitmap by remember { mutableStateOf<Bitmap?>(null) }
 
-    LaunchedEffect(data) {        try {
-        val barcodeEncoder = BarcodeEncoder()
-        val bitmap = barcodeEncoder.encodeBitmap(
-            data,
-            BarcodeFormat.CODE_128,
-            800,
-            100
-        )
-        barcodeBitmap = bitmap
-    } catch (e: Exception) {
-        e.printStackTrace()
-    }
+    LaunchedEffect(data) {
+        try {
+            val barcodeEncoder = BarcodeEncoder()
+            val bitmap = barcodeEncoder.encodeBitmap(
+                data,
+                BarcodeFormat.CODE_128,
+                800,
+                100
+            )
+            barcodeBitmap = bitmap
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     barcodeBitmap?.let { bitmap ->
@@ -304,7 +300,7 @@ fun StudentBarcode(data: String) {
 )
 @Composable
 fun IDPreview() {
-    NdejjeUniversityIdCardTheme() {
+    University_id_cardTheme {
         StudentID()
     }
 }
