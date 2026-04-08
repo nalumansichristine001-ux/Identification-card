@@ -171,7 +171,7 @@ fun StudentID() {
                             lineHeight = 11.sp
                         )
                         Text(
-                            text = stringResource(R.string.reg_no),
+                            text = stringResource(R.string.Reg_no),
                             fontSize = 11.sp,
                             lineHeight = 11.sp
                         )
